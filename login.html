@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance System - Login/Signup</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 600px;
+        }
+
+        .left-panel {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 60px 40px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .left-panel::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        }
+
+        .logo {
+            position: relative;
+            z-index: 1;
+            margin-bottom: 40px;
+        }
+
+        .logo i {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .logo h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .logo p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .features {
+            position: relative;
+            z-index: 1;
+            margin-top: 40px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .feature-item i {
+            font-size: 24px;
+            width: 40px;
+        }
+
+        .right-panel {
+            padding: 40px;
+            overflow-y: auto;
+            max-height: 90vh;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            color: #6b7280;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+        }
+
+        .tab-btn.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="password"],
+        .form-group input[type="file"] {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .alert.show {
+            display: flex;
+        }
+
+        .alert.success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #34d399;
+        }
+
+        .alert.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #f87171;
+        }
+
+        @media (max-width: 968px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .left-panel {
+                padding: 40px 30px;
+                min-height: 300px;
+            }
+
+            .right-panel {
+                max-height: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                border-radius: 16px;
+            }
+
+            .left-panel {
+                padding: 30px 20px;
+            }
+
+            .right-panel {
+                padding: 30px 20px;
+            }
+
+            .logo h1 {
+                font-size: 28px;
+            }
+
+            .tabs {
+                flex-wrap: wrap;
+            }
+
+            .tab-btn {
+                flex: 1;
+                min-width: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="left-panel">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>EduPortal</h1>
+                <p>Smart Attendance Management System</p>
+            </div>
+            
+            <div class="features">
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Easy Attendance Tracking</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Real-time Analytics</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-users"></i>
+                    <span>Student & Teacher Portal</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Secure & Reliable</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-panel">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="openTab(event, 'login')">Login</button>
+                <button class="tab-btn" onclick="openTab(event, 'student-signup')">Student Signup</button>
+                <button class="tab-btn" onclick="openTab(event, 'teacher-signup')">Teacher Signup</button>
+            </div>
+
+            <div id="loginAlert" class="alert"></div>
+            <div id="studentAlert" class="alert"></div>
+            <div id="teacherAlert" class="alert"></div>
+
+            <!-- Login Tab -->
+            <div id="login" class="tab-content active">
+                <h2 class="form-title">Welcome Back!</h2>
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" name="email" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" name="password" required placeholder="Enter your password">
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+            </div>
+
+            <!-- Student Signup Tab -->
+            <div id="student-signup" class="tab-content">
+                <h2 class="form-title">Student Registration</h2>
+                <form id="studentSignupForm" onsubmit="handleStudentSignup(event)">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" name="name" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-id-card"></i> School ID</label>
+                        <input type="text" name="school_id" required placeholder="Enter your school ID">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-book"></i> Course/Grade Level</label>
+                        <input type="text" name="course_grade" required placeholder="e.g., Grade 10 or BS Computer Science">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" name="email" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" name="password" required placeholder="Create a password">
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-user-plus"></i> Sign Up as Student
+                    </button>
+                </form>
+            </div>
+
+            <!-- Teacher Signup Tab -->
+            <div id="teacher-signup" class="tab-content">
+                <h2 class="form-title">Teacher Registration</h2>
+                <form id="teacherSignupForm" onsubmit="handleTeacherSignup(event)">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" name="name" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" name="email" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-image"></i> Profile Image (Optional)</label>
+                        <input type="file" name="profile_image" id="profile_image" accept="image/*">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" name="password" required placeholder="Create a password">
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-chalkboard-teacher"></i> Sign Up as Teacher
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize localStorage
+        function initializeStorage() {
+            if (!localStorage.getItem('users')) {
+                localStorage.setItem('users', JSON.stringify([]));
+            }
+        }
+
+        // Show alert message
+        function showAlert(elementId, message, type) {
+            const alertElement = document.getElementById(elementId);
+            alertElement.textContent = message;
+            alertElement.className = `alert ${type} show`;
+            
+            setTimeout(() => {
+                alertElement.classList.remove('show');
+            }, 5000);
+        }
+
+        // Handle login
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const email = formData.get('email');
+            const password = formData.get('password');
+
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+
+            if (user) {
+                // Store current user session
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                
+                showAlert('loginAlert', 'Login successful! Redirecting...', 'success');
+                
+                // Redirect based on user type
+                setTimeout(() => {
+                    if (user.user_type === 'student') {
+                        window.location.href = 'student.html';
+                    } else if (user.user_type === 'teacher') {
+                        window.location.href = 'teacher.html';
+                    }
+                }, 1500);
+            } else {
+                showAlert('loginAlert', 'Invalid email or password!', 'error');
+            }
+        }
+
+        // Handle student signup
+        function handleStudentSignup(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            
+            const email = formData.get('email');
+            
+            // Check if email already exists
+            if (users.some(u => u.email === email)) {
+                showAlert('studentAlert', 'Email already registered!', 'error');
+                return;
+            }
+
+            const newStudent = {
+                id: Date.now(),
+                user_type: 'student',
+                name: formData.get('name'),
+                school_id: formData.get('school_id'),
+                course_grade: formData.get('course_grade'),
+                email: email,
+                password: formData.get('password'),
+                created_at: new Date().toISOString()
+            };
+
+            users.push(newStudent);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            showAlert('studentAlert', 'Registration successful! Please login.', 'success');
+            
+            // Reset form and switch to login tab
+            event.target.reset();
+            setTimeout(() => {
+                document.querySelector('.tab-btn').click();
+            }, 2000);
+        }
+
+        // Handle teacher signup with profile image
+        function handleTeacherSignup(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            
+            const email = formData.get('email');
+            
+            // Check if email already exists
+            if (users.some(u => u.email === email)) {
+                showAlert('teacherAlert', 'Email already registered!', 'error');
+                return;
+            }
+
+            const fileInput = document.getElementById('profile_image');
+            const file = fileInput.files[0];
+
+            if (file) {
+                // Convert image to base64
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    saveTeacher(formData, e.target.result, users);
+                };
+                reader.readAsDataURL(file);
+            } else {
+                saveTeacher(formData, '', users);
+            }
+        }
+
+        function saveTeacher(formData, profileImageData, users) {
+            const newTeacher = {
+                id: Date.now(),
+                user_type: 'teacher',
+                name: formData.get('name'),
+                email: formData.get('email'),
+                password: formData.get('password'),
+                profile_path: profileImageData,
+                created_at: new Date().toISOString()
+            };
+
+            users.push(newTeacher);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            showAlert('teacherAlert', 'Registration successful! Please login.', 'success');
+            
+            // Reset form and switch to login tab
+            document.getElementById('teacherSignupForm').reset();
+            setTimeout(() => {
+                document.querySelector('.tab-btn').click();
+            }, 2000);
+        }
+
+        // Tab switching
+        function openTab(evt, tabName) {
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove('active');
+            }
+
+            const tabBtns = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove('active');
+            }
+
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+
+        // Initialize
+        initializeStorage();
+    </script>
+</body>
+</html>

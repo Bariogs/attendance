@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher - Attendance Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 15px;
+            padding: 25px 35px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .header h1 {
+            color: #2d3748;
+            font-size: 26px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .back-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .alert {
+            background: white;
+            border-radius: 12px;
+            padding: 18px 24px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-left: 5px solid #667eea;
+            animation: slideIn 0.3s ease-out;
+            color: #2d3748;
+            font-weight: 500;
+            display: none;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .subject-selector {
+            background: white;
+            border-radius: 15px;
+            padding: 25px 35px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .subject-selector h2 {
+            color: #2d3748;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .subject-selector select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: 'Inter', sans-serif;
+            background: #f7fafc;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .subject-selector select:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .summary-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px 35px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .summary-section.show {
+            display: block;
+        }
+
+        .summary-title {
+            color: #2d3748;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .date-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-card {
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card.total {
+            background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+            color: white;
+        }
+
+        .stat-card.present {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            color: white;
+        }
+
+        .stat-card.absent {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+            color: white;
+        }
+
+        .stat-card.unmarked {
+            background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
+            color: white;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            opacity: 0.95;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            padding: 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        th {
+            color: white;
+            padding: 18px 15px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 18px 15px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #4a5568;
+            font-size: 14px;
+        }
+
+        tbody tr {
+            transition: background-color 0.2s;
+        }
+
+        tbody tr:hover {
+            background-color: #f7fafc;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .status-badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-block;
+        }
+
+        .status-badge.present {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-badge.absent {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-badge.unmarked {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-present {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            color: white;
+        }
+
+        .btn-present:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(86, 171, 47, 0.4);
+        }
+
+        .btn-absent {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+            color: white;
+        }
+
+        .btn-absent:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(235, 51, 73, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #718096;
+        }
+
+        .empty-state-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            color: #2d3748;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .table-container {
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 800px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>
+                <span>📋</span>
+                <span>Attendance Management</span>
+            </h1>
+            <button class="back-btn" onclick="window.location.href='teacher.html'">← Back to Dashboard</button>
+        </div>
+
+        <div id="alertMessage" class="alert"></div>
+
+        <div class="subject-selector">
+            <h2>📚 Select Subject</h2>
+            <select id="subjectSelect" onchange="loadSubjectAttendance()">
+                <option value="">-- Choose a subject --</option>
+            </select>
+        </div>
+
+        <div id="summarySection" class="summary-section">
+            <div class="summary-title">
+                📊 Attendance Summary - <span id="selectedSubjectName"></span>
+                <span class="date-badge" id="currentDate"></span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card total">
+                    <div class="stat-number" id="totalStudents">0</div>
+                    <div class="stat-label">Total Students</div>
+                </div>
+                <div class="stat-card present">
+                    <div class="stat-number" id="presentCount">0</div>
+                    <div class="stat-label">✓ Present</div>
+                </div>
+                <div class="stat-card absent">
+                    <div class="stat-number" id="absentCount">0</div>
+                    <div class="stat-label">✗ Absent</div>
+                </div>
+                <div class="stat-card unmarked">
+                    <div class="stat-number" id="unmarkedCount">0</div>
+                    <div class="stat-label">? Unmarked</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <div id="emptyState" class="empty-state">
+                <div class="empty-state-icon">📚</div>
+                <h3>Select a Subject</h3>
+                <p>Please select a subject from the dropdown above to view and manage attendance.</p>
+            </div>
+
+            <table id="attendanceTable" style="display: none;">
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>School ID</th>
+                        <th>Course/Grade</th>
+                        <th>All Enrolled Subjects</th>
+                        <th>Status Today</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="attendanceTableBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Get today's date key
+        function getTodayKey() {
+            const today = new Date();
+            return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+        }
+
+        // Initialize attendance storage
+        function initializeStorage() {
+            if (!localStorage.getItem('attendance')) {
+                localStorage.setItem('attendance', JSON.stringify({}));
+            }
+        }
+
+        // Load all subjects from enrollments
+        function loadSubjects() {
+            const enrollments = JSON.parse(localStorage.getItem('enrollments') || '[]');
+            const subjects = JSON.parse(localStorage.getItem('subjects') || '[]');
+            
+            // Get unique subjects from enrollments
+            const uniqueSubjects = {};
+            enrollments.forEach(enrollment => {
+                if (!uniqueSubjects[enrollment.subject_id]) {
+                    uniqueSubjects[enrollment.subject_id] = true;
+                }
+            });
+
+            const subjectSelect = document.getElementById('subjectSelect');
+            subjectSelect.innerHTML = '<option value="">-- Choose a subject --</option>';
+
+            subjects.forEach(subject => {
+                if (uniqueSubjects[subject.id]) {
+                    const option = document.createElement('option');
+                    option.value = subject.id;
+                    option.textContent = `${subject.code} - ${subject.name}`;
+                    subjectSelect.appendChild(option);
+                }
+            });
+        }
+
+        // Get all subjects for a student
+        function getStudentSubjects(studentId) {
+            const enrollments = JSON.parse(localStorage.getItem('enrollments') || '[]');
+            const subjects = JSON.parse(localStorage.getItem('subjects') || '[]');
+            
+            const studentEnrollments = enrollments.filter(e => e.student_id === studentId);
+            const subjectNames = studentEnrollments.map(enrollment => {
+                const subject = subjects.find(s => s.id === enrollment.subject_id);
+                return subject ? subject.code : 'Unknown';
+            });
+            
+            return subjectNames.join(', ');
+        }
+
+        // Load attendance for selected subject
+        function loadSubjectAttendance() {
+            const subjectId = document.getElementById('subjectSelect').value;
+            
+            if (!subjectId) {
+                document.getElementById('emptyState').style.display = 'block';
+                document.getElementById('attendanceTable').style.display = 'none';
+                document.getElementById('summarySection').classList.remove('show');
+                return;
+            }
+
+            const students = JSON.parse(localStorage.getItem('students') || '[]');
+            const enrollments = JSON.parse(localStorage.getItem('enrollments') || '[]');
+            const subjects = JSON.parse(localStorage.getItem('subjects') || '[]');
+            const attendance = JSON.parse(localStorage.getItem('attendance') || '{}');
+            
+            const selectedSubject = subjects.find(s => s.id === subjectId);
+            const todayKey = getTodayKey();
+            
+            // Get students enrolled in this subject
+            const enrolledStudents = enrollments
+                .filter(e => e.subject_id === subjectId)
+                .map(e => {
+                    const student = students.find(s => s.id === e.student_id);
+                    if (student) {
+                        const statusKey = `${todayKey}_${student.id}_${subjectId}`;
+                        const status = attendance[statusKey] || 'unmarked';
+                        return {
+                            ...student,
+                            status: status,
+                            allSubjects: getStudentSubjects(student.id)
+                        };
+                    }
+                    return null;
+                })
+                .filter(s => s !== null);
+
+            // Update UI
+            document.getElementById('emptyState').style.display = 'none';
+            document.getElementById('attendanceTable').style.display = 'table';
+            document.getElementById('summarySection').classList.add('show');
+            document.getElementById('selectedSubjectName').textContent = selectedSubject.name;
+            
+            // Set current date
+            const today = new Date();
+            const dateStr = today.toLocaleDateString('en-US', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            document.getElementById('currentDate').textContent = dateStr;
+
+            // Calculate stats
+            const total = enrolledStudents.length;
+            const present = enrolledStudents.filter(s => s.status === 'present').length;
+            const absent = enrolledStudents.filter(s => s.status === 'absent').length;
+            const unmarked = enrolledStudents.filter(s => s.status === 'unmarked').length;
+
+            document.getElementById('totalStudents').textContent = total;
+            document.getElementById('presentCount').textContent = present;
+            document.getElementById('absentCount').textContent = absent;
+            document.getElementById('unmarkedCount').textContent = unmarked;
+
+            // Render table
+            const tbody = document.getElementById('attendanceTableBody');
+            tbody.innerHTML = '';
+
+            if (enrolledStudents.length === 0) {
+                document.getElementById('attendanceTable').style.display = 'none';
+                document.getElementById('emptyState').innerHTML = `
+                    <div class="empty-state-icon">👥</div>
+                    <h3>No Students Found</h3>
+                    <p>No students are enrolled in ${selectedSubject.name}.</p>
+                `;
+                document.getElementById('emptyState').style.display = 'block';
+                return;
+            }
+
+            enrolledStudents.forEach(student => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${student.name}</strong></td>
+                    <td>${student.school_id}</td>
+                    <td>${student.course || student.grade || 'N/A'}</td>
+                    <td>${student.allSubjects}</td>
+                    <td>
+                        <span class="status-badge ${student.status}">
+                            ${student.status === 'present' ? '✓ Present' : 
+                              student.status === 'absent' ? '✗ Absent' : '? Unmarked'}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-present" 
+                                    onclick="markAttendance('${student.id}', '${subjectId}', 'present')"
+                                    ${student.status === 'present' ? 'disabled' : ''}>
+                                ✓ Present
+                            </button>
+                            <button class="btn btn-absent" 
+                                    onclick="markAttendance('${student.id}', '${subjectId}', 'absent')"
+                                    ${student.status === 'absent' ? 'disabled' : ''}>
+                                ✗ Absent
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Mark attendance
+        function markAttendance(studentId, subjectId, status) {
+            const todayKey = getTodayKey();
+            const statusKey = `${todayKey}_${studentId}_${subjectId}`;
+            
+            const attendance = JSON.parse(localStorage.getItem('attendance') || '{}');
+            attendance[statusKey] = status;
+            localStorage.setItem('attendance', JSON.stringify(attendance));
+
+            // Show success message
+            const students = JSON.parse(localStorage.getItem('students') || '[]');
+            const student = students.find(s => s.id === studentId);
+            showAlert(`✓ Attendance marked: ${student.name} is ${status}`);
+
+            // Reload the table
+            loadSubjectAttendance();
+        }
+
+        // Show alert message
+        function showAlert(message) {
+            const alert = document.getElementById('alertMessage');
+            alert.textContent = message;
+            alert.classList.add('show');
+            setTimeout(() => {
+                alert.classList.remove('show');
+            }, 3000);
+        }
+
+        // Initialize on page load
+        window.onload = function() {
+            initializeStorage();
+            loadSubjects();
+        };
+    </script>
+</body>
+</html>

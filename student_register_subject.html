@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register New Subject</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .header {
+            background: white;
+            border-radius: 15px 15px 0 0;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .header h1 {
+            color: #2d3748;
+            font-size: 26px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .back-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-block;
+            font-size: 14px;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .student-badge {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 0;
+            font-weight: 500;
+            animation: slideIn 0.3s ease-out;
+            display: none;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border-left: 4px solid #ffc107;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 0 0 15px 15px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-header h2 {
+            color: #2d3748;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .form-header p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            color: #4a5568;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .required {
+            color: #e53e3e;
+            margin-left: 3px;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+            background: #f7fafc;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            background: white;
+        }
+
+        input::placeholder {
+            color: #a0aec0;
+        }
+
+        .input-hint {
+            font-size: 12px;
+            color: #718096;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%);
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #3b82f6;
+            display: flex;
+            gap: 12px;
+        }
+
+        .info-box-icon {
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .info-box-text {
+            color: #1e40af;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .feature-list {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+
+        .feature-list h3 {
+            color: #2d3748;
+            font-size: 16px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: start;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: #4a5568;
+            font-size: 14px;
+        }
+
+        .feature-icon {
+            color: #667eea;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .header {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .form-card {
+                padding: 25px 20px;
+            }
+
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <h1>
+                    <span>📚</span>
+                    <span>Register Subject</span>
+                </h1>
+                <a href="student.html" class="back-btn">← Dashboard</a>
+            </div>
+            <div class="student-badge">
+                <span>👤</span>
+                <span id="studentName">Student</span>
+            </div>
+        </div>
+
+        <div id="alertBox" class="alert"></div>
+
+        <div class="form-card">
+            <div class="form-header">
+                <h2>Add New Subject</h2>
+                <p>Fill in the details below to create and enroll in a new subject</p>
+            </div>
+
+            <form id="subjectForm" onsubmit="handleSubjectRegistration(event)">
+                <div class="form-group">
+                    <label for="subject_name">
+                        Subject Name<span class="required">*</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        name="subject_name" 
+                        id="subject_name" 
+                        placeholder="e.g., Computer Science 101"
+                        required
+                    >
+                    <span class="input-hint">Enter the full name of the subject</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="instructor_name">
+                        Instructor Name<span class="required">*</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        name="instructor_name" 
+                        id="instructor_name" 
+                        placeholder="e.g., Prof. Maria Santos"
+                        required
+                    >
+                    <span class="input-hint">Full name of the subject instructor</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="units">
+                        Units<span class="required">*</span>
+                    </label>
+                    <input 
+                        type="number" 
+                        name="units" 
+                        id="units" 
+                        placeholder="3"
+                        min="1"
+                        max="6"
+                        required
+                    >
+                    <span class="input-hint">Number of units (typically 1-6)</span>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    ✓ Create & Enroll in Subject
+                </button>
+
+                <div class="info-box">
+                    <div class="info-box-icon">ℹ️</div>
+                    <div class="info-box-text">
+                        <strong>What happens next?</strong><br>
+                        When you submit this form, the subject will be created in the system and you will be automatically enrolled in it. You'll then be able to mark attendance for this subject.
+                    </div>
+                </div>
+
+                <div class="feature-list">
+                    <h3>📋 Quick Guide</h3>
+                    <div class="feature-item">
+                        <span class="feature-icon">1.</span>
+                        <span>Enter accurate subject information</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">2.</span>
+                        <span>Subject will be created instantly</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">3.</span>
+                        <span>You'll be automatically enrolled</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">4.</span>
+                        <span>Start marking attendance right away</span>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Check authentication
+        function checkAuth() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            
+            if (!currentUser || currentUser.user_type !== 'student') {
+                alert('⚠️ Please login as a student to access this page.');
+                window.location.href = 'login.html';
+                return null;
+            }
+            
+            return currentUser;
+        }
+
+        // Show alert message
+        function showAlert(message, type) {
+            const alertBox = document.getElementById('alertBox');
+            alertBox.textContent = message;
+            alertBox.className = `alert alert-${type} show`;
+            
+            setTimeout(() => {
+                alertBox.classList.remove('show');
+            }, 5000);
+        }
+
+        // Initialize subjects storage
+        function initializeStorage() {
+            if (!localStorage.getItem('subjects')) {
+                localStorage.setItem('subjects', JSON.stringify([]));
+            }
+            if (!localStorage.getItem('enrollments')) {
+                localStorage.setItem('enrollments', JSON.stringify([]));
+            }
+        }
+
+        // Handle subject registration
+        function handleSubjectRegistration(event) {
+            event.preventDefault();
+            
+            const student = checkAuth();
+            if (!student) return;
+
+            const formData = new FormData(event.target);
+            const subjectName = formData.get('subject_name');
+            const instructorName = formData.get('instructor_name');
+            const units = formData.get('units');
+
+            // Get existing subjects
+            const subjects = JSON.parse(localStorage.getItem('subjects') || '[]');
+            const enrollments = JSON.parse(localStorage.getItem('enrollments') || '[]');
+
+            // Check if subject already exists
+            let subject = subjects.find(s => 
+                s.name.toLowerCase() === subjectName.toLowerCase() && 
+                s.instructor.toLowerCase() === instructorName.toLowerCase()
+            );
+
+            // Create new subject if doesn't exist
+            if (!subject) {
+                subject = {
+                    id: Date.now(),
+                    name: subjectName,
+                    instructor: instructorName,
+                    units: parseInt(units),
+                    created_at: new Date().toISOString()
+                };
+                subjects.push(subject);
+                localStorage.setItem('subjects', JSON.stringify(subjects));
+            }
+
+            // Check if student already enrolled in this subject
+            const alreadyEnrolled = enrollments.some(e => 
+                e.student_id === student.id && e.subject_id === subject.id
+            );
+
+            if (alreadyEnrolled) {
+                showAlert('⚠️ You are already enrolled in this subject!', 'warning');
+                return;
+            }
+
+            // Create enrollment
+            const enrollment = {
+                id: Date.now(),
+                student_id: student.id,
+                student_name: student.name,
+                student_school_id: student.school_id,
+                student_course_grade: student.course_grade,
+                subject_id: subject.id,
+                subject_name: subject.name,
+                instructor_name: subject.instructor,
+                units: subject.units,
+                enrolled_at: new Date().toISOString()
+            };
+
+            enrollments.push(enrollment);
+            localStorage.setItem('enrollments', JSON.stringify(enrollments));
+
+            // Show success message
+            showAlert(`✓ Successfully enrolled in ${subjectName}! Redirecting...`, 'success');
+
+            // Reset form
+            event.target.reset();
+
+            // Redirect after 2 seconds
+            setTimeout(() => {
+                window.location.href = 'student.html';
+            }, 2000);
+        }
+
+        // Load student name
+        function loadStudentInfo() {
+            const student = checkAuth();
+            if (student) {
+                document.getElementById('studentName').textContent = student.name;
+            }
+        }
+
+        // Initialize
+        initializeStorage();
+        loadStudentInfo();
+    </script>
+</body>
+</html>

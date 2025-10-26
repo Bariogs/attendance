@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Attendance System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .header h1 {
+            color: #2d3748;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .back-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: 500;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border-left: 4px solid #ffc107;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h2 {
+            color: #2d3748;
+            font-size: 22px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            font-weight: 700;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #4a5568;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            color: white;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(86, 171, 47, 0.4);
+        }
+
+        .info-text {
+            background: #e6f2ff;
+            color: #0066cc;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 13px;
+            border-left: 4px solid #0066cc;
+        }
+
+        .warning-text {
+            background: #fff3cd;
+            color: #856404;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 13px;
+            border-left: 4px solid #ffc107;
+        }
+
+        .current-time {
+            background: #f7fafc;
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 600;
+            color: #4a5568;
+            margin-top: 10px;
+        }
+
+        .icon {
+            margin-right: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .header {
+                text-align: center;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Student Attendance & Registration</h1>
+            <a href="student.php" class="back-btn">← Back to Dashboard</a>
+        </div>
+
+        <?php if (isset($success_msg)): ?>
+            <div class="alert alert-success">✓ <?php echo $success_msg; ?></div>
+        <?php endif; ?>
+
+        <?php if (isset($warning_msg)): ?>
+            <div class="alert alert-warning">⚠ <?php echo $warning_msg; ?></div>
+        <?php endif; ?>
+
+        <?php if (isset($error_msg)): ?>
+            <div class="alert alert-error">✕ <?php echo $error_msg; ?></div>
+        <?php endif; ?>
+
+        <div class="cards-container">
+            <!-- Attendance Card -->
+            <div class="card">
+                <h2>📝 Mark Attendance</h2>
+                <form action="student_attendance.php" method="POST">
+                    <div class="form-group">
+                        <label for="subject_id">Select Subject</label>
+                        <select name="subject_id" id="subject_id" required>
+                            <option value="">-- Choose a subject --</option>
+                            <?php 
+                            // Reset pointer for reuse
+                            $enrolled_subjects->data_seek(0);
+                            while($row = $enrolled_subjects->fetch_assoc()): 
+                            ?>
+                                <option value="<?php echo $row['id']; ?>">
+                                    <?php echo htmlspecialchars($row['subject_name']) . " - " . htmlspecialchars($row['instructor_name']); ?>
+                                </option>
+                            <?php endwhile; ?>
+                        </select>
+                    </div>
+
+                    <div class="current-time">
+                        🕐 Current Time: <?php echo date('h:i:s A'); ?>
+                    </div>
+
+                    <button type="submit" name="take_attendance" class="btn btn-success">
+                        ✓ Mark Present Now
+                    </button>
+
+                    <div class="info-text">
+                        <strong>Note:</strong> This will mark you as present for the selected subject at the current time.
+                    </div>
+                </form>
+            </div>
+
+            <!-- Subject Registration Card -->
+            <div class="card">
+                <h2>➕ Register New Subject</h2>
+                <form action="student_attendance.php" method="POST">
+                    <div class="form-group">
+                        <label for="subject_name">Subject Name</label>
+                        <input type="text" name="subject_name" id="subject_name" placeholder="e.g., Mathematics 101" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="instructor_name">Instructor Name</label>
+                        <input type="text" name="instructor_name" id="instructor_name" placeholder="e.g., Prof. Juan dela Cruz" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="units">Units</label>
+                        <input type="number" name="units" id="units" placeholder="3" min="1" max="6" required>
+                    </div>
+
+                    <button type="submit" name="add_subject" class="btn btn-primary">
+                        + Add Subject & Enroll
+                    </button>
+
+                    <div class="warning-text">
+                        <strong>Note:</strong> You will be automatically enrolled in this subject upon creation.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
